@@ -59,4 +59,13 @@ describe("Tests du panier", () => {
 
     expect(total).to.equal(435);
   });
+  // TC07 : un code promo ne doit être appliqué qu'une seule fois
+it("TC07 - refuse le cumul du même code promo", () => {
+  const total = calculerTotal(panier, {
+    ville: "Rabat",
+    codes: ["RAMADAN20", "RAMADAN20"]
+  });
+
+  expect(total).to.equal(435);
+});
 });
