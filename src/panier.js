@@ -20,14 +20,17 @@ function sousTotal(lignes) {
   return lignes.reduce((somme, ligne) => somme + ligne.price * ligne.quantity, 0);
 }
 
-// Applique les codes promo saisis par le client.
+// Applique chaque code promo une seule fois
 function appliquerPromos(montant, codes = []) {
-  const uniques = [...new Set(codes)];
-  return uniques.reduce((m, code) => {
+  const codesUniques = [...new Set(codes)];
+
+  return codesUniques.reduce((total, code) => {
     if (!(code in PROMOS)) {
       throw new Error(`Code promo inconnu : ${code}`);
     }
-    return m * (1 - PROMOS[code]);
+
+    const tauxRemise = PROMOS[code];
+    return total * (1 - tauxRemise);
   }, montant);
 }
 
